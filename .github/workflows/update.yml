@@ -7,11 +7,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Football Charts API testen
+      - name: Spieldaten testen
         env:
           FOOTBALL_CHARTS_KEY: ${{ secrets.FOOTBALL_CHARTS_KEY }}
         run: |
-          test -n "$FOOTBALL_CHARTS_KEY"
-          curl --fail --silent --show-error \
-            -H "Authorization: Bearer $FOOTBALL_CHARTS_KEY" \
-            "https://api.football-charts.com/api/v1/leagues/premier/table/"
+          for endpoint in leagues/ leagues/germany1/results/ leagues/germany1/fixtures/; do
+            curl --fail --silent --show-error \
+              -H "Authorization: Bearer $FOOTBALL_CHARTS_KEY" \
+              "https://api.football-charts.com/api/v1/$endpoint"
+            echo
+          done
