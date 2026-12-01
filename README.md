@@ -1,0 +1,2 @@
+# V8 PRO – Testversion
+Alle Dateien inklusive .github und .streamlit hochladen. Streamlit: app.py. Ohne Schlüssel läuft eine ausdrücklich markierte Demo. Erst später API_FOOTBALL_KEY als GitHub Actions Secret setzen. Das Modell ist ein Elo-Poisson-Prototyp, kein validiertes ML-Ensemble. Live-Abdeckung, historische Genauigkeit und Streamlit-Deployment sind noch nicht getestet. Bei API-Fehler bleibt die letzte Prognosedatei erhalten. Private Repositories haben begrenzte kostenlose Actions-Minuten; Zeitplan bei Bedarf reduzieren.
